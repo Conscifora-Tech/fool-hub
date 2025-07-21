@@ -10,6 +10,6 @@ title: Главная
 
 ## Темы
 
-- [Hibernate](./hibernate/01-essential-questions-hibernate.md)
-- [Java Core](./java-core/01-essentila-questions-java-core.md)
+- [Java Core]({% link java-core/java-core.md %})
+- [Hibernate]({% link hibernate/hibernate.md %})
 - [Базы данных и SQL]

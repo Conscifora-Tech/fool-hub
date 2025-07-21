@@ -1,0 +1,100 @@
+/* /assets/css/just-the-docs-custom.css */
+
+/* Стили для переключателя темы */
+:root {
+  --toggle-size: 1.5rem;
+  --toggle-padding: 2px;
+  --toggle-inactive: #a9a9a9;
+  --toggle-transition: 250ms;
+}
+
+.theme-toggle-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 1rem;
+}
+
+.theme-toggle {
+  display: inline-block;
+  cursor: pointer;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.theme-toggle__fill {
+  position: relative;
+  width: calc(var(--toggle-size) * 2);
+  height: var(--toggle-size);
+  border-radius: var(--toggle-size);
+  background: var(--toggle-inactive);
+  transition: background var(--toggle-transition);
+}
+
+.theme-toggle__fill::after {
+  content: "";
+  position: absolute;
+  top: var(--toggle-padding);
+  left: var(--toggle-padding);
+  width: calc(var(--toggle-size) - (var(--toggle-padding) * 2));
+  height: calc(var(--toggle-size) - (var(--toggle-padding) * 2));
+  border-radius: 50%;
+  background: #fff;
+  transition: transform var(--toggle-transition);
+}
+
+.theme-toggle__input:checked ~ .theme-toggle__fill {
+  background: #007bff; /* Цвет для темной темы */
+}
+
+.theme-toggle__input:checked ~ .theme-toggle__fill::after {
+  transform: translateX(var(--toggle-size));
+}
+
+.theme-toggle__icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 70%;
+  color: var(--toggle-inactive);
+  transition: color var(--toggle-transition), opacity var(--toggle-transition), transform calc(var(--toggle-transition) * 1.5) ease-in-out;
+}
+
+#theme-toggle-light {
+  left: 15%;
+}
+
+#theme-toggle-dark {
+  right: 15%;
+  opacity: 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.theme-toggle__input:checked ~ #theme-toggle-light {
+  opacity: 0;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.theme-toggle__input:checked ~ #theme-toggle-dark {
+  opacity: 1;
+  transform: translateY(-50%) rotate(0);
+  color: #007bff;
+}
+
+/* Связываем с темой сайта */
+:root[data-theme="dark"] {
+  --toggle-inactive: #555;
+}
+:root[data-theme="dark"] .theme-toggle__input:checked ~ .theme-toggle__fill {
+  background: #87CEFA; /* Light Sky Blue */
+}
+:root[data-theme="dark"] .theme-toggle__input:checked ~ #theme-toggle-dark {
+  color: #87CEFA;
+}

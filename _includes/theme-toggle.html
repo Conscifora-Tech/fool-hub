@@ -1,0 +1,49 @@
+<div class="theme-toggle-wrapper">
+  <label class="theme-toggle" for="theme-toggle-checkbox">
+    <input class="theme-toggle__input" type="checkbox" id="theme-toggle-checkbox">
+    <div class="theme-toggle__fill"></div>
+    <svg class="theme-toggle__icon" id="theme-toggle-light" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <circle cx="50" cy="50" r="25"/>
+      <path d="M50 0 L50 20 M50 80 L50 100 M0 50 L20 50 M80 50 L100 50 M15 15 L30 30 M70 70 L85 85 M15 85 L30 70 M70 30 L85 15" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+    </svg>
+    <svg class="theme-toggle__icon" id="theme-toggle-dark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <path d="M25 50 A25 25 0 1 0 75 50 A25 25 0 1 0 25 50" />
+    </svg>
+  </label>
+</div>
+
+<script>
+  (function() {
+    const getTheme = () => {
+      if (window.localStorage.getItem('theme')) {
+        return window.localStorage.getItem('theme');
+      }
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    const setTheme = (theme) => {
+      document.documentElement.setAttribute('data-theme', theme);
+      window.localStorage.setItem('theme', theme);
+      document.getElementById('theme-toggle-checkbox').checked = (theme === 'dark');
+    }
+
+    const toggleTheme = (e) => {
+      const theme = e.target.checked ? 'dark' : 'light';
+      setTheme(theme);
+    }
+
+    const themeToggle = document.getElementById('theme-toggle-checkbox');
+    themeToggle.addEventListener('change', toggleTheme);
+
+    // Устанавливаем начальную тему при загрузке
+    setTheme(getTheme());
+
+    // Слушаем системные изменения, если тема не была выбрана вручную
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+      if (!window.localStorage.getItem('theme')) {
+        const newTheme = e.matches ? 'dark' : 'light';
+        setTheme(newTheme);
+      }
+    });
+  })();
+</script>
