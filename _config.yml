@@ -5,7 +5,7 @@ title: Java Backend Interview Prep
 description: Коллекция вопросов и ответов для подготовки к собеседованию на Java-разработчика.
 
 # Тема оформления. Оставьте как есть.
-theme: just-the-docs
+remote_theme: just-the-docs/just-the-docs
 
 # URL вашего сайта. GitHub Pages автоматически его определит, 
 # но лучше указать явно. Формат: https://<ВАШ_НИКНЕЙМ>.github.io
@@ -16,6 +16,10 @@ theme: just-the-docs
 search_enabled: true
 
 # Настройка навигации в шапке сайта
+
+plugins:
+  - jekyll-remote-theme
+  
 aux_links:
   "View on GitHub":
     - "https://github.com/Conscifora-Tech/fool-hub" # Замените на ссылку на ваш репозиторий
