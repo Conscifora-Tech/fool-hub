@@ -5,3 +5,13 @@ gem "jekyll", "~> 4.4.1" # installed by `gem jekyll`
 
 gem "just-the-docs", "0.10.1" # pinned to the current release
 # gem "just-the-docs"        # always download the latest release
+
+group :jekyll_plugins do
+  # Эта строка исправляет вашу ошибку.
+  # Она говорит: "Пожалуйста, установи плагин для удаленных тем".
+  gem "jekyll-remote-theme"
+  
+  # Также рекомендуется добавить эти плагины для лучшей функциональности
+  gem "jekyll-feed"
+  gem "jekyll-seo-tag"
+end
