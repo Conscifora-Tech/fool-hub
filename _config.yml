@@ -1,8 +1,21 @@
-title: Just the Docs Template
-description: A starter template for a Jeykll site using the Just the Docs theme!
+# Название вашего сайта, которое будет отображаться в шапке
+title: Java Backend Interview Prep
+
+# Описание вашего сайта для поисковых систем
+description: Коллекция вопросов и ответов для подготовки к собеседованию на Java-разработчика.
+
+# Тема оформления. Оставьте как есть.
 theme: just-the-docs
 
-url: https://just-the-docs.github.io
+# URL вашего сайта. GitHub Pages автоматически его определит, 
+# но лучше указать явно. Формат: https://<ВАШ_НИКНЕЙМ>.github.io
+# ВАЖНО: не добавляйте сюда имя репозитория.
+# url: https://your-github-username.github.io
 
+# Включить поиск по сайту (очень полезно!)
+search_enabled: true
+
+# Настройка навигации в шапке сайта
 aux_links:
-  Template Repository: https://github.com/just-the-docs/just-the-docs-template
+  "View on GitHub":
+    - "https://github.com/Conscifora-Tech/fool-hub" # Замените на ссылку на ваш репозиторий
